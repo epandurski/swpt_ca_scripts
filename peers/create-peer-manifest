@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
 set -o pipefail
 
@@ -28,7 +28,7 @@ fi
 
 pushd . > /dev/null
 cd ../..
-base_app_name="$(basename $(pwd))"
+base_app_name="$(basename "$(pwd)")"
 popd > /dev/null
 
 if [ "$base_app_name" = "/" ]; then
