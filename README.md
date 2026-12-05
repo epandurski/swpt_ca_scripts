@@ -4,9 +4,19 @@ This repository contains shell scripts that [Swaptacular] network
 nodes can use to maintain a trusted certificate authority (*root-CA*).
 The way this works [is explained
 here](http://swaptacular.github.io/2023/04/26/under-the-hood-peer-connections/).
-The scripts should work on any contemporary GNU system, on which
-`bash` is installed, along with `openssl`, `zip`, `unzip`, `envsubst`,
-and `hexdump`.
+The scripts require Bash, OpenSSL, `zip`, `unzip`, `envsubst` (from GNU
+gettext), and `hexdump`, along with the usual Unix command-line utilities.
+All these commands must be available in `PATH`. The scripts use
+`#!/usr/bin/env bash`, because an installed Bash is not necessarily located
+at `/bin/bash` on BSD systems.
+
+Use a maintained OpenSSL 3.x release. On some BSD systems and macOS,
+the system's `openssl` command is LibreSSL, which may lack options used by
+these scripts, such as `openssl x509 -ext`. Install OpenSSL separately if
+needed and put its `bin` directory before the system directories in `PATH`.
+Check the selected implementation with `command -v openssl` and
+`openssl version`. Installing OpenSSL without adjusting `PATH` may leave
+the system's LibreSSL selected.
 
 ## Creating the root-CA database
 
